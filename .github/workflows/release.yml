@@ -1,0 +1,35 @@
+# Makes a release from the files that Tools/launcher/publish.sh pushes to the branch "upload".
+name: Release
+on:
+  push:
+    branches: [upload]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the files and publish them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          version=$(jq -r .version latest.json)
+          file=$(jq -r .file latest.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$file" == "MyRpg-$version.zip" ]]
+          # Big files come in parts, because git takes none above 100 MB.
+          for first in *.00; do
+            name="${first%.00}"
+            cat "$name".[0-9][0-9] > "$name"
+            rm "$name".[0-9][0-9]
+          done
+          sha256sum -c sums.txt
+          echo "$(jq -r .sha256 latest.json)  $file" | sha256sum -c -
+          echo "$(jq -r .launcher latest.json)  MyRpgLauncher.exe" | sha256sum -c -
+          # Players only see it when all files are there.
+          mapfile -t files < <(cut -c67- sums.txt)
+          gh release create "v$version" "${files[@]}" --repo "$GITHUB_REPOSITORY" --target main --title "v$version" --notes-file notes.txt --draft
+          gh release edit "v$version" --repo "$GITHUB_REPOSITORY" --draft=false --latest

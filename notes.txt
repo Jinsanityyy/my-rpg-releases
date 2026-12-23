@@ -1,0 +1,10 @@
+**New avatars**
+- Choose your own face: 65 avatars of heroes, bosses and monsters. Open your Character window and press Avatar.
+- New art of all five heroes, each also as Inferno, Frost, Demon, Seraph, Storm and Royal.
+- They are all free. The face of a boss opens when your hero has beaten that boss.
+- Your party sees your avatar too, when you are on the same map with this version. It works together with the avatar borders.
+
+**Download**
+- Windows: [MyRpgLauncher.exe](https://github.com/Jinsanityyy/my-rpg-releases/releases/latest/download/MyRpgLauncher.exe) (keeps the game up to date by itself)
+- Android 8 or newer: [DewlightSaga.apk](https://github.com/Jinsanityyy/my-rpg-releases/releases/latest/download/DewlightSaga.apk)
+- Trailer: [DewlightSaga-Trailer.mp4](https://github.com/Jinsanityyy/my-rpg-releases/releases/latest/download/DewlightSaga-Trailer.mp4)
